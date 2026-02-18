@@ -1,0 +1,21 @@
+<div class="form">
+  <h2>Agregar Producto</h2>
+
+  <div>
+    <label>Nombre</label>
+    <input type="text" [(ngModel)]="name">
+    <small *ngIf="touched && !name.trim()" class="error">
+      Nombre obligatorio
+    </small>
+  </div>
+
+  <div>
+    <label>Precio</label>
+    <input type="number" [(ngModel)]="price">
+    <small *ngIf="touched && (!price || price <= 0)" class="error">
+      Precio debe ser mayor a 0
+    </small>
+  </div>
+
+  <button (click)="add()">Agregar</button>
+</div>
